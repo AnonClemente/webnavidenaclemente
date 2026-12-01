@@ -27,12 +27,12 @@ import { getFirestore, type Firestore } from 'firebase/firestore'
 
 // ⚠️ RELLENA ESTOS VALORES con los de tu proyecto Firebase.
 const firebaseConfig = {
-  apiKey: 'TU_API_KEY',
-  authDomain: 'TU_PROYECTO.firebaseapp.com',
-  projectId: 'TU_PROYECTO_ID',
-  storageBucket: 'TU_PROYECTO.appspot.com',
-  messagingSenderId: '',
-  appId: 'TU_APP_ID',
+  apiKey: "AIzaSyA65WMsDuVYzzE9YpJl9erBVyRqYlVokI8",
+  authDomain: "webnavidena.firebaseapp.com",
+  projectId: "webnavidena",
+  storageBucket: "webnavidena.firebasestorage.app",
+  messagingSenderId: "43133482121",
+  appId: "1:43133482121:web:4e810bfdf198586ef3c258",
 }
 
 let app: FirebaseApp | null = null
