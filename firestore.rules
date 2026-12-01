@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada día del calendario es un documento en la colección calendar_days
+    // (id del documento = número del día: "1" ... "24").
+    match /calendar_days/{dayId} {
+      // Cualquiera puede leer los días (el calendario es público para tu pareja).
+      allow read: if true;
+
+      // Solo usuarios autenticados pueden escribir (modificar/borrar días).
+      // Si no activas Firebase Authentication, la escritura desde la web fallará
+      // de forma segura (no queda expuesta al mundo).
+      allow write: if request.auth != null;
+
+      // Campos permitidos al crear/actualizar un día.
+      allow create: if request.auth != null
+        && request.resource.data.keys() == [
+          'id', 'title', 'message', 'isSpecial', 'unlockDate', 'contents', 'updatedAt'
+        ];
+      allow update: if request.auth != null
+        && request.resource.data.keys() == [
+          'id', 'title', 'message', 'isSpecial', 'unlockDate', 'contents', 'updatedAt'
+        ];
+    }
+  }
+}

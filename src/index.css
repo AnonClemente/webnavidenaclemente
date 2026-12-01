@@ -1,0 +1,174 @@
+/**
+ * CSS PRINCIPAL
+ * ------------------------------------------------------------
+ * Aquí van las directivas de Tailwind y las animaciones personalizadas
+ * que no encajan en clases utilitarias (nieve, estrellas, corazones,
+ * cristal, sombras, degradados románticos).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Base --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Suavizar fuente en general */
+* {
+  box-sizing: border-box;
+}
+
+/* --- Animaciones personalizadas --- */
+
+/* Copos de nieve cayendo lentamente */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(20vh) translateX(15px);
+  }
+  40% {
+    transform: translateY(40vh) translateX(-15px);
+  }
+  60% {
+    transform: translateY(60vh) translateX(15px);
+  }
+  80% {
+    transform: translateY(80vh) translateX(-15px);
+  }
+  100% {
+    transform: translateY(110vh) translateX(0);
+    opacity: 0.3;
+  }
+}
+
+.snow-flake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: snow-fall linear infinite;
+}
+
+/* Estrellas que titilan */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+.twinkle-star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Corazones flotantes (usado en celebration) */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+/* Tarjeta con efecto cristal (glassmorphism) */
+.glass-card {
+  background: rgba(253, 251, 247, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Sombra romántica suave */
+.shadow-romantic {
+  box-shadow: 0 10px 30px -10px rgba(114, 47, 55, 0.35),
+    0 0 40px rgba(201, 162, 39, 0.15);
+}
+
+/* Texto con degradado dorado */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a227, #e8a0bc, #722f37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animación de aparición suave */
+.fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de latido para iconos */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Barra de scroll personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(114, 47, 55, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 47, 55, 0.7);
+}
+
+/* Utilidades de clase para tailwind (se añaden al tema) */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+}
